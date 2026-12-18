@@ -32,6 +32,10 @@ android {
     }
 }
 
+val kapt = configurations.maybeCreate("kapt")
+
+fun DependencyHandler.kapt(dependencyNotation: Any) = add("kapt", dependencyNotation)
+
 dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -42,6 +46,17 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
+    implementation(libs.work.manager)
+    implementation(libs.work.manager.dagger)
+    kapt(libs.work.manager.dagger.kapt)
+    implementation(libs.hilt.compose.navigation)
 
+    implementation(libs.dagger.hilt)
+    kapt(libs.dagger.kapt)
 
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson.convertor)
+
+    implementation(libs.room.ktx)
+    kapt(libs.room.compiler)
 }
